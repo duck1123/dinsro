@@ -13,7 +13,7 @@
       # kustomize
       nodejs
       openjdk
-      # tilt
+      tilt
       yarn
       yq
     ];
