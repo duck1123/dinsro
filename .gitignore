@@ -49,3 +49,4 @@ site.edn
 
 # Ignore DevSpace cache and log folder
 .devspace/
+.direnv
