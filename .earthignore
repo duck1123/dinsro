@@ -22,3 +22,5 @@ admin.macaroon
 .gradle
 .git
 .eastwood
+.secret
+.session-secret

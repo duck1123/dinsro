@@ -18,6 +18,7 @@
 .preprocessor-cljs
 .rebel_readline_history
 .secret
+.session-secret
 .shadow-cljs
 .store
 .vscode

@@ -48,7 +48,7 @@
   []
   @config-map)
 
-(def default-secret-path ".secret")
+(def default-secret-path ".session-secret")
 
 (defn generate-secret
   []

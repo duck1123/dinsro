@@ -7,7 +7,7 @@
    [ring.util.codec :refer [base64-encode base64-decode]])
   (:import java.io.FileNotFoundException))
 
-(def secret-filename ".secret")
+(def secret-filename ".session-secret")
 
 (defn generate-secret
   "Create a new random secret"
