@@ -43,17 +43,19 @@
 
 (defn merge-defaults
   [options]
-  (let [{:keys [name]
+  (let [{:keys [name registry]
          :or
-         {name "1"}} options]
-    {:name name}))
+         {name     "1"
+          registry "ghcr.io"}} options]
+    {:name name :registry registry}))
 
 (defn ->values
   [options]
   (let [options      (merge-defaults options)
         config       (->config options)
-        {name :name} options]
-    {:certDownloader    {:image {:repository "k3d-myregistry.localtest.me:12345/duck1123/cert-downloader"
+        {name     :name
+         registry :registry} options]
+    {:certDownloader    {:image {:repository (str registry "/duck1123/cert-downloader")
                                  :tag "dev"
                                  :pullPolicy "Always"}}
      :image             {:tag "0.13.1"}

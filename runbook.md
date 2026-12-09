@@ -67,9 +67,20 @@ curl -O https://download.clojure.org/install/linux-install-${CLOJURE_VERSION}.sh
 
 ## Create Cluster Environment
 
-### Create Registry
+### Image Registry
 
-This will create a registry to share created images with the cluster
+devspace pushes images to `${REGISTRY}/${REPO}/<project>`. `REGISTRY` defaults to `ghcr.io`, which uses your GitHub username and a token with the `write:packages` scope, not a Docker Hub password. The `gh` CLI token works once it has that scope:
+
+```sh {"name":"login-ghcr"}
+gh auth refresh -h github.com -s write:packages
+gh auth token | docker login ghcr.io -u duck1123 --password-stdin
+```
+
+Make the packages public on GitHub (or add an image pull secret) so the cluster can pull them. To use a different registry, run `devspace deploy --var REGISTRY=<host>`.
+
+### Create Registry (local k3d only)
+
+This will create a registry to share created images with a local k3d cluster. Use it with `--var REGISTRY=k3d-myregistry.localtest.me:12345`.
 
 ```sh {"name":"create-registry"}
 k3d registry create myregistry.localtest.me --port 12345

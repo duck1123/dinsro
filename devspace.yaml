@@ -23,8 +23,9 @@ vars:
   POSTGRESQL_ROOT_PASSWORD:
     default: "bbyKm52sL6"
   REGISTRY:
-    question: Where is the registry used by you local cluster
-    default: "k3d-myregistry.${BASE_HOST}:12345"
+    # Image registry the cluster pulls from. Images are pushed to ${REGISTRY}/${REPO}/<project>.
+    # Override with `devspace deploy --var REGISTRY=...` or the REGISTRY env var.
+    default: "ghcr.io"
   USE_PERSISTENCE:
     default: false
   USE_NODES:
@@ -33,8 +34,6 @@ vars:
 pipelines:
   build-cert-downloader: |-
     set -ex
-    REGISTRY=k3d-myregistry.localtest.me:12345
-    REPO=duck1123
     PROJECT=cert-downloader
     TAG=dev
     IMAGE=${REPO?}/${PROJECT?}
@@ -159,8 +158,8 @@ pipelines:
     run_pipelines create-chart-directories
     run_pipelines build-cert-downloader
     YAML_PATH=target/charts/${NAME}_rtl.yaml
-    RTL_VERSION=dev bb generate-rtl-values ${NAME}
-    bb helm-rtl ${NAME} > ${YAML_PATH}
+    REGISTRY=${REGISTRY} RTL_VERSION=dev bb generate-rtl-values ${NAME}
+    REGISTRY=${REGISTRY} bb helm-rtl ${NAME} > ${YAML_PATH}
     kubectl apply -f ${YAML_PATH}
 
   dev: |-

@@ -257,7 +257,8 @@
 
 (defn generate-rtl-values
   [name]
-  (let [options {:name name}
+  (let [options (cond-> {:name name}
+                  (System/getenv "REGISTRY") (assoc :registry (System/getenv "REGISTRY")))
         yaml    (yaml/generate-string (h.rtl/->values options))]
     (mkdir (str conf-dir name))
     (spit (str conf-dir name "/rtl_values.yaml") yaml)))
