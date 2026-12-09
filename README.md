@@ -15,7 +15,7 @@ Use at your own risk!
 
 ## Setup
 
-For up to date setup information, check the [Runbook](./runbook.org)
+For up to date setup information, check the [Runbook](./runbook.md)
 
 ## Running Without Tilt
 
